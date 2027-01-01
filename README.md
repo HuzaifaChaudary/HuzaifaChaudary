@@ -23,7 +23,7 @@
 - 🆘 &nbsp;**Looking for help with:** building reliable, scalable AI systems and improving production-grade software architecture.
 - 🌱 &nbsp;**Currently learning:** advanced AI/LLM engineering, distributed systems, cloud infrastructure, and scalable backend architecture.
 - 💬 &nbsp;**Ask me about:** TypeScript, Python, Next.js, React, Node.js, AWS, AI/LLM applications, APIs, and full-stack development.
-- ⚡ &nbsp;**Fun fact:** I have upstream code merged at **Google** (Gson), **Microsoft** (Playwright, GitHub spec-kit, EF Core, ML.NET, ONNX Runtime), **Apple** (Swift Collections), the **Apache Software Foundation** (Maven), **Red Hat** (Quarkus), the **OpenJS Foundation** (Jest), **SciPy**, the **Python** org (mypy), **Tailwind CSS**, **Chart.js**, **Keycloak**, **radare2** and **LangChain**, and my Jest fix shipped in **v30.5.1**, credited by name in the release notes.
+- ⚡ &nbsp;**Fun fact:** I have upstream code merged at **Google** (Gson), **Microsoft** (Playwright, GitHub spec-kit, EF Core, ML.NET, ONNX Runtime), the **.NET Foundation** (Humanizer), **Apple** (Swift Collections), the **Apache Software Foundation** (Maven), **Red Hat** (Quarkus), the **OpenJS Foundation** (Jest), **SciPy**, the **Python** org (mypy), **Tailwind CSS**, **Chart.js**, **Keycloak**, **radare2** and **LangChain**, and my Jest fix shipped in **v30.5.1**, credited by name in the release notes.
 
 ---
 
@@ -33,9 +33,9 @@
 
 <div align="center">
 
-<img src="https://img.shields.io/badge/Merged%20upstream-60-8957e5?style=for-the-badge&logo=github&logoColor=white&labelColor=1a1b27" alt="60 merged" />
-<img src="https://img.shields.io/badge/Merged%20into-1.25M%20stars-0f2027?style=for-the-badge&logo=github&logoColor=white&labelColor=1a1b27" alt="Merged into 1.25M stars" />
-<img src="https://img.shields.io/badge/Open%20upstream-23-1f6feb?style=for-the-badge&logo=github&logoColor=white&labelColor=1a1b27" alt="23 open upstream" />
+<img src="https://img.shields.io/badge/Merged%20upstream-63-8957e5?style=for-the-badge&logo=github&logoColor=white&labelColor=1a1b27" alt="63 merged" />
+<img src="https://img.shields.io/badge/Merged%20into-1.26M%20stars-0f2027?style=for-the-badge&logo=github&logoColor=white&labelColor=1a1b27" alt="Merged into 1.26M stars" />
+<img src="https://img.shields.io/badge/Open%20upstream-20-1f6feb?style=for-the-badge&logo=github&logoColor=white&labelColor=1a1b27" alt="20 open upstream" />
 <img src="https://img.shields.io/badge/Shipped%20in%20a%20release-jest%20v30.5.1-36BCF7?style=for-the-badge&logo=jest&logoColor=white&labelColor=1a1b27" alt="Shipped in jest v30.5.1" />
 
 </div>
@@ -104,6 +104,9 @@
 | **58** | **radare2** | `25.8k` | [#27131](https://github.com/radareorg/radare2/pull/27131): the number parser stopped at `+` or `-` and only read a float when it had a dot, so `rax2 1e10f` printed 1.0 and `?v 2e-3` printed -1. After review it also rejects malformed exponents such as `1e+`, and a trailing `f` is rounded as a real single-precision float. **Merged by radare2's creator** |
 | **59** | <img src="https://img.shields.io/badge/Keycloak-4D4D4D?style=flat-square&logo=keycloak&logoColor=white" alt="Keycloak" /> **Keycloak** | `38.8k` | [`df9f6f4`](https://github.com/keycloak/keycloak/commit/df9f6f4c316b7e71d110a795f74275f8e328b70a): the grant type condition of client policies could never reach its hybrid flow branch, so `response_type=code token` was only checked against `authorization_code` and a policy written for `implicit` did not apply to it. My [#52474](https://github.com/keycloak/keycloak/pull/52474) was approved by two reviewers, then superseded by a maintainer's [#55950](https://github.com/keycloak/keycloak/pull/55950), which merged the fix carrying my `Co-authored-by` |
 | **60** | <img src="https://img.shields.io/badge/Chart.js-FF6384?style=flat-square&logo=chartdotjs&logoColor=white" alt="Chart.js" /> **Chart.js** | `67.9k` | [#12293](https://github.com/chartjs/Chart.js/pull/12293): a regression test for a 4.5.1 resize bug. A fractional size was written to `canvas.width`, which browsers truncate, so the size check never matched and the chart kept reporting that its size had changed. Found while tracing [#12269](https://github.com/chartjs/Chart.js/issues/12269). **Merged by a Chart.js maintainer** |
+| **61** | <img src="https://img.shields.io/badge/.NET%20Foundation-512BD4?style=flat-square&logo=dotnet&logoColor=white" alt=".NET Foundation" /> **Humanizer** | `10.1k` | [#1985](https://github.com/Humanizr/Humanizer/pull/1985): the words to number parser shared by 65 locales added a scale word instead of multiplying the group before it, so Spanish `mil millones` (a thousand million) parsed as 1,001,000 and `int.MaxValue.ToWords()` did not parse back to itself. Found by sending `ToWords` output back through `ToNumber` for every locale. Against main on the day it merged, 61,774 failed round trips were fixed across 15 locales and none broke |
+| **62** | <img src="https://img.shields.io/badge/.NET%20Foundation-512BD4?style=flat-square&logo=dotnet&logoColor=white" alt=".NET Foundation" /> **Humanizer** | `10.1k` | [#1986](https://github.com/Humanizr/Humanizer/pull/1986): Finnish number words with an `ä`, such as `neljä` and `kymmentä`, did not parse, because the parser stripped diacritics from the input but not from its own word table. Of 16,795 Finnish values tested, 16,337 failed to round trip before and none after |
+| **63** | <img src="https://img.shields.io/badge/.NET%20Foundation-512BD4?style=flat-square&logo=dotnet&logoColor=white" alt=".NET Foundation" /> **Humanizer** | `10.1k` | [#1984](https://github.com/Humanizr/Humanizer/pull/1984): Indonesian and Malay `ToNumber` multiplied the whole group at `puluh` (tens), so `seratus dua puluh satu` (121) gave 1021 and `long.MaxValue.ToWords()` threw when parsed back. In each language 15,363 of 16,795 tested values failed to round trip before and none after |
 
 ### 🔄 In review
 
